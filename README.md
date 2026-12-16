@@ -14,6 +14,9 @@ npm install -g apipost-diff
 
 Requires Node 20 or later. The package has no runtime dependencies.
 
+For Claude Code and similar agents, copy `skill/api-diff/` into the repo's
+`.claude/skills/` directory so the agent knows when and how to run the CLI.
+
 ## Get started
 
 ```sh
