@@ -1,5 +1,7 @@
 # apipost-diff
 
+[![pkg.pr.new](https://pkg.pr.new/badge/kvoon9/apipost-diff)](https://pkg.pr.new/~/kvoon9/apipost-diff)
+
 Pull [ApiPost](https://docs.apipost.net) share docs into compact JSON snapshots, diff the live shares against the snapshots on disk, and query the documented API from the terminal.
 
 One snapshot file per source sits in the configured data directory. `pull`
@@ -13,6 +15,13 @@ npm install -g apipost-diff
 ```
 
 Requires Node 20 or later. The package has no runtime dependencies.
+
+Every commit and pull request also gets a preview release through
+[pkg.pr.new](https://pkg.pr.new), no npm account needed:
+
+```sh
+npm install -g https://pkg.pr.new/kvoon9/apipost-diff@<commit-sha>
+```
 
 For Claude Code and similar agents, copy `skill/api-diff/` into the repo's
 `.claude/skills/` directory so the agent knows when and how to run the CLI.
