@@ -42,7 +42,8 @@ You need an endpoint's params or response fields: run `apipost show <word>`.
 Matching is a case-insensitive substring across endpoint key, name,
 description, and every field key and description. `search` prints just the
 matching fields with their scope, which is faster to read when several
-endpoints match.
+endpoints match. Report endpoint counts from `apipost list | wc -l` or the
+length of `apipost list --json`; never count by eye.
 
 A new share must be tracked: add `"id": "issueId"` under `sources` in
 `apipost.json`, then `apipost pull`. The issueId is the last path segment of
@@ -54,8 +55,9 @@ the share URL, so `docs.apipost.net/docs/detail/739e2fbb6870000` means
 A diff block starts with `name` or `description` when those changed, then
 per-parameter lines scoped `request query`, `request body`, `request
 header`, `request restful`, or `response <example>`. Each line shows
-`field: old -> new` for `type`, `description`, or `required`. Added and
-removed endpoints and params are marked as such.
+`field: old -> new` where the left side is the committed snapshot and the
+right side is the live share. Added and removed endpoints and params are
+marked as such.
 
 Snapshots keep only what the diff compares. Endpoint keys are `METHOD /path`
 with the origin and query stripped. Params are `[key, type, description,
