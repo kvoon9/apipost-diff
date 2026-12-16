@@ -1,0 +1,2250 @@
+{
+  "source": "https://docs.apipost.net/docs/detail/6d697c60e879000",
+  "issueId": "6d697c60e879000",
+  "shared": {
+    "auth": [
+      "appid",
+      "et",
+      "sign",
+      "token"
+    ],
+    "envelope": [
+      "errcode",
+      "errmsg",
+      "data"
+    ]
+  },
+  "endpoints": {
+    "POST /v2/subuser/device-change-avatar": {
+      "name": "修改头像",
+      "request": {
+        "body": [
+          [
+            "avatar",
+            "string",
+            "头像",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"avatar\": \"http://download.weila.hk/usr/u/441/d784_avt.png?v=1763799331\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/device-change-location-share": {
+      "name": "修改位置共享开关",
+      "request": {
+        "body": [
+          [
+            "location_share",
+            "boolean",
+            "位置共享",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040,",
+          "    \"location_share\": true",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/device-change-nick": {
+      "name": "修改昵称",
+      "request": {
+        "body": [
+          [
+            "nick",
+            "string",
+            "昵称",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040,",
+          "    \"nick\": \"张三\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/device-get-detail": {
+      "name": "获取设备信息",
+      "request": {
+        "body": [
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "device",
+            "object",
+            "",
+            1
+          ],
+          [
+            "device.active_at",
+            "string",
+            "设备激活时间",
+            1
+          ],
+          [
+            "device.avatar",
+            "string",
+            "头像",
+            1
+          ],
+          [
+            "device.battery",
+            "number",
+            "电量 0~100 0 电量数据过期",
+            1
+          ],
+          [
+            "device.imei",
+            "string",
+            "IMEI",
+            1
+          ],
+          [
+            "device.location_share",
+            "boolean",
+            "位置共享",
+            1
+          ],
+          [
+            "device.location_support",
+            "boolean",
+            "是否支持位置分享",
+            1
+          ],
+          [
+            "device.nick",
+            "string",
+            "昵称",
+            1
+          ],
+          [
+            "device.online",
+            "boolean",
+            "在线状态",
+            1
+          ],
+          [
+            "device.product",
+            "string",
+            "产品名称",
+            1
+          ],
+          [
+            "device.reminder_support",
+            "boolean",
+            "是否支持提醒功能",
+            1
+          ],
+          [
+            "device.sdk_version",
+            "string",
+            "设备SDK版本",
+            1
+          ],
+          [
+            "device.sim_card",
+            "object",
+            "流量卡信息",
+            1
+          ],
+          [
+            "device.sim_card.expiry_date",
+            "string",
+            "流量卡过期",
+            1
+          ],
+          [
+            "device.sim_card.iccid",
+            "string",
+            "ICCID",
+            1
+          ],
+          [
+            "device.sim_card.recharge",
+            "boolean",
+            "是否可以续费",
+            1
+          ],
+          [
+            "device.user_id",
+            "number",
+            "设备用户ID",
+            1
+          ],
+          [
+            "device.user_num",
+            "string",
+            "设备微喇",
+            1
+          ],
+          [
+            "device.version",
+            "string",
+            "设备版本",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/device-unbind": {
+      "name": "解绑设备",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "friends",
+            "array",
+            "",
+            1
+          ],
+          [
+            "friends.avatar",
+            "string",
+            "用户",
+            1
+          ],
+          [
+            "friends.created_at",
+            "string",
+            "注册时间",
+            1
+          ],
+          [
+            "friends.nick",
+            "string",
+            "用户",
+            1
+          ],
+          [
+            "friends.remark",
+            "string",
+            "好友备注",
+            1
+          ],
+          [
+            "friends.user_id",
+            "number",
+            "用户ID",
+            1
+          ],
+          [
+            "friends.user_num",
+            "string",
+            "微喇",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/emergency-contact-add-friend": {
+      "name": "添加好友紧急联系人",
+      "request": {
+        "body": [
+          [
+            "friend_id",
+            "number",
+            "好友用户Id",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040,",
+          "\t\"friend_id\": 441",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/emergency-contact-add-phone": {
+      "name": "添加电话紧急联系人",
+      "request": {
+        "body": [
+          [
+            "name",
+            "string",
+            "昵称",
+            1
+          ],
+          [
+            "number",
+            "string",
+            "微喇号或手机号",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040,",
+          "\t\"name\": \"张四\",",
+          "\t\"number\": \"18675500569\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/emergency-contact-delete": {
+      "name": "删除紧急联系人",
+      "request": {
+        "body": [
+          [
+            "number",
+            "string",
+            "微喇号或手机号",
+            1
+          ],
+          [
+            "type",
+            "number",
+            "类型 1 手机联系人 2 好友联系人",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040,",
+          "\t\"number\": \"10100099\",",
+          "\t\"type\": 2",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/emergency-contact-friend-allow-getall": {
+      "name": "获取所有可添加紧急联系人",
+      "request": {
+        "body": [
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "contacts",
+            "array",
+            "",
+            1
+          ],
+          [
+            "contacts.avatar",
+            "string",
+            "联系人头像(微喇好友有效)",
+            1
+          ],
+          [
+            "contacts.id",
+            "number",
+            "微喇好友为",
+            1
+          ],
+          [
+            "contacts.name",
+            "string",
+            "昵称",
+            1
+          ],
+          [
+            "contacts.number",
+            "string",
+            "微喇号或手机号",
+            1
+          ],
+          [
+            "contacts.type",
+            "number",
+            "类型 1 手机联系人 2 好友联系人",
+            1
+          ],
+          [
+            "sos_friend_limit",
+            "number",
+            "告警好友最大数量",
+            1
+          ],
+          [
+            "sos_phone_limit",
+            "number",
+            "告警手机号最大数量",
+            1
+          ],
+          [
+            "sos_times",
+            "number",
+            "手机号告警剩余次数",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/emergency-contact-get": {
+      "name": "获取紧急联系人信息",
+      "request": {
+        "body": [
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "contacts",
+            "array",
+            "",
+            1
+          ],
+          [
+            "contacts.avatar",
+            "string",
+            "联系人头像(微喇好友有效)",
+            1
+          ],
+          [
+            "contacts.id",
+            "number",
+            "微喇好友为",
+            1
+          ],
+          [
+            "contacts.name",
+            "string",
+            "昵称",
+            1
+          ],
+          [
+            "contacts.number",
+            "string",
+            "微喇号或手机号",
+            1
+          ],
+          [
+            "contacts.type",
+            "number",
+            "类型 1 手机联系人 2 好友联系人",
+            1
+          ],
+          [
+            "sos_friend_limit",
+            "number",
+            "告警好友最大数量",
+            1
+          ],
+          [
+            "sos_phone_limit",
+            "number",
+            "告警手机号最大数量",
+            1
+          ],
+          [
+            "sos_times",
+            "number",
+            "手机号告警剩余次数",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/friend-change-remark": {
+      "name": "修改好友备注",
+      "request": {
+        "body": [
+          [
+            "friend_id",
+            "number",
+            "好友用户Id",
+            1
+          ],
+          [
+            "remark",
+            "string",
+            "备注",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"friend_id\": 3,",
+          "    \"remark\": \"1111\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/friend-delete": {
+      "name": "删除好友",
+      "request": {
+        "body": [
+          [
+            "friend_id",
+            "number",
+            "好友用户Id",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"friend_id\": 3",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/friend-get-all": {
+      "name": "获取所有好友",
+      "request": {
+        "body": [
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "friends",
+            "array",
+            "",
+            1
+          ],
+          [
+            "friends.avatar",
+            "string",
+            "用户",
+            1
+          ],
+          [
+            "friends.created_at",
+            "string",
+            "注册时间",
+            1
+          ],
+          [
+            "friends.nick",
+            "string",
+            "用户",
+            1
+          ],
+          [
+            "friends.remark",
+            "string",
+            "好友备注",
+            1
+          ],
+          [
+            "friends.user_id",
+            "number",
+            "用户ID",
+            1
+          ],
+          [
+            "friends.user_num",
+            "string",
+            "微喇",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/friend-invite": {
+      "name": "添加好友申请",
+      "request": {
+        "body": [
+          [
+            "detail",
+            "string",
+            "请求描述",
+            1
+          ],
+          [
+            "invitee_id",
+            "number",
+            "被邀请者用户Id",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"invitee_id\": 3, //被邀请者用户Id",
+          "    \"detail\": \"请求描述22222\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/friend-search-user": {
+      "name": "搜索用户",
+      "request": {
+        "body": [
+          [
+            "key",
+            "string",
+            "微喇号或手机号",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"key\": \"18675500568\"",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "users",
+            "array",
+            "",
+            1
+          ],
+          [
+            "users.avatar",
+            "string",
+            "头像",
+            1
+          ],
+          [
+            "users.created_at",
+            "string",
+            "创建",
+            1
+          ],
+          [
+            "users.nick",
+            "string",
+            "昵称",
+            1
+          ],
+          [
+            "users.remark",
+            "string",
+            "备注",
+            1
+          ],
+          [
+            "users.user_id",
+            "number",
+            "用户ID",
+            1
+          ],
+          [
+            "users.user_num",
+            "string",
+            "微喇号",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/geofence-delete": {
+      "name": "删除围栏",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040,",
+          "    \"geofence_id\": 1791955373",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/geofence-get": {
+      "name": "获取围栏信息",
+      "request": {
+        "body": [
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "geofence",
+            "object",
+            "",
+            1
+          ],
+          [
+            "geofence.enable",
+            "number",
+            "",
+            1
+          ],
+          [
+            "geofence.id",
+            "number",
+            "围栏D",
+            1
+          ],
+          [
+            "geofence.latitude",
+            "number",
+            "纬度",
+            1
+          ],
+          [
+            "geofence.longitude",
+            "number",
+            "经度",
+            1
+          ],
+          [
+            "geofence.name",
+            "string",
+            "名称",
+            1
+          ],
+          [
+            "geofence.radius",
+            "number",
+            "半径(米）",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/geofence-set": {
+      "name": "设置围栏",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040,",
+          "    \"name\": \"哈哈哈11\",",
+          "    \"latitude\": 23.64604219018539,",
+          "    \"longitude\": 115.0621442030462,",
+          "    \"radius\": 300",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-change-avatar": {
+      "name": "修改群头像",
+      "request": {
+        "body": [
+          [
+            "avatar",
+            "string",
+            "头像URL",
+            1
+          ],
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 29448,",
+          "    \"avatar\": \"https://weila.oss-cn-shenzhen.aliyuncs.com/avatar/user/1002602/16ef1c53.jpg\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-change-name": {
+      "name": "修改群名",
+      "request": {
+        "body": [
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "name",
+            "string",
+            "群名",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 29448,",
+          "    \"name\": \"修改群名\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-change-owner": {
+      "name": "修改群主",
+      "request": {
+        "body": [
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "owner_id",
+            "number",
+            "新群主用户ID",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 29448,",
+          "    \"owner_id\": 441",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-exit": {
+      "name": "退群",
+      "request": {
+        "body": [
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 7364",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-get-all": {
+      "name": "获取所有群组",
+      "request": {
+        "body": [
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "groups",
+            "array",
+            "",
+            1
+          ],
+          [
+            "groups.avatar",
+            "string",
+            "群",
+            1
+          ],
+          [
+            "groups.group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "groups.is_admin",
+            "boolean",
+            "是否管理员",
+            1
+          ],
+          [
+            "groups.is_audit",
+            "boolean",
+            "是否需要审核",
+            1
+          ],
+          [
+            "groups.is_creator",
+            "boolean",
+            "是否群主",
+            1
+          ],
+          [
+            "groups.name",
+            "string",
+            "群名",
+            1
+          ],
+          [
+            "groups.num",
+            "string",
+            "群",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/group-get-all-join-audit": {
+      "name": "群申请待审核信息",
+      "request": {
+        "body": [
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "member_ids",
+            "array",
+            "被邀请好友用户ID",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "audits",
+            "array",
+            "",
+            1
+          ],
+          [
+            "audits.created_at",
+            "string",
+            "请求",
+            1
+          ],
+          [
+            "audits.detail",
+            "string",
+            "申请原因",
+            1
+          ],
+          [
+            "audits.group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "audits.group_name",
+            "string",
+            "群名",
+            1
+          ],
+          [
+            "audits.group_num",
+            "string",
+            "群",
+            1
+          ],
+          [
+            "audits.status",
+            "number",
+            "状态 0 未处理 1 同意 2 ",
+            1
+          ],
+          [
+            "audits.user_id",
+            "number",
+            "申请人用户",
+            1
+          ],
+          [
+            "audits.user_nick",
+            "string",
+            "申请人昵称",
+            1
+          ],
+          [
+            "audits.user_num",
+            "string",
+            "申请人微喇号",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/group-join": {
+      "name": "加入群组",
+      "request": {
+        "body": [
+          [
+            "detail",
+            "string",
+            "申请原因",
+            1
+          ],
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "申请人用户",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 29429,",
+          "    \"detail\": \"我是xxx\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-join-audit": {
+      "name": "群申请审核",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 29429,",
+          "    \"join_id\": 441,",
+          "    \"status\": 2",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-member-change-remark": {
+      "name": "群成员修改群昵称",
+      "request": {
+        "body": [
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "remark",
+            "string",
+            "好友备注",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 29429,",
+          "    \"remark\": \"123456\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-member-delete": {
+      "name": "群成员删除",
+      "request": {
+        "body": [
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 29429,",
+          "    \"member_ids\": [441]",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-member-get-all": {
+      "name": "群成员获取所有成员信息",
+      "request": {
+        "body": [
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 29429",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "members",
+            "array",
+            "",
+            1
+          ],
+          [
+            "members.avatar",
+            "string",
+            "用户头像",
+            1
+          ],
+          [
+            "members.created_at",
+            "string",
+            "用户注册时间",
+            1
+          ],
+          [
+            "members.is_admin",
+            "boolean",
+            "是否管理员",
+            1
+          ],
+          [
+            "members.nick",
+            "string",
+            "用户",
+            1
+          ],
+          [
+            "members.remark",
+            "string",
+            "成员群昵称",
+            1
+          ],
+          [
+            "members.user_id",
+            "number",
+            "用户",
+            1
+          ],
+          [
+            "members.user_num",
+            "string",
+            "微喇",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/group-member-invite": {
+      "name": "群成员邀请",
+      "request": {
+        "body": [
+          [
+            "group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "member_ids",
+            "array",
+            "被邀请好友用户ID",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"group_id\": 29429,",
+          "    \"member_ids\": [441]",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/group-search": {
+      "name": "搜索群组",
+      "request": {
+        "body": [
+          [
+            "key",
+            "string",
+            "群号",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"key\": \"132349\"",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "groups",
+            "array",
+            "",
+            1
+          ],
+          [
+            "groups.avatar",
+            "string",
+            "群",
+            1
+          ],
+          [
+            "groups.group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "groups.is_admin",
+            "boolean",
+            "是否管理员",
+            1
+          ],
+          [
+            "groups.is_audit",
+            "boolean",
+            "是否需要审核",
+            1
+          ],
+          [
+            "groups.is_creator",
+            "boolean",
+            "是否群主",
+            1
+          ],
+          [
+            "groups.name",
+            "string",
+            "群名",
+            1
+          ],
+          [
+            "groups.num",
+            "string",
+            "群",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/loc-get-realtime-location": {
+      "name": "获取实时位置",
+      "request": {
+        "bodyExample": [
+          "{",
+          "\t\"user_id\": 1255092",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "location",
+            "object",
+            "",
+            1
+          ],
+          [
+            "location.dir",
+            "number",
+            "方向 角度",
+            1
+          ],
+          [
+            "location.lat",
+            "number",
+            "纬度",
+            1
+          ],
+          [
+            "location.lng",
+            "number",
+            "经度",
+            1
+          ],
+          [
+            "location.rad",
+            "number",
+            "精度 米",
+            1
+          ],
+          [
+            "location.spd",
+            "number",
+            "速度 米/s",
+            1
+          ],
+          [
+            "location.ts",
+            "number",
+            "时间戳",
+            1
+          ],
+          [
+            "location.type",
+            "number",
+            "0 gcj02 1 wgs84",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/manager-get-all-device": {
+      "name": "获取管理员所有设备信息",
+      "responses": {
+        "成功": [
+          [
+            "devices",
+            "array",
+            "",
+            1
+          ],
+          [
+            "devices.active_at",
+            "string",
+            "激活时间",
+            1
+          ],
+          [
+            "devices.avatar",
+            "string",
+            "头像URL",
+            1
+          ],
+          [
+            "devices.battery",
+            "number",
+            "电量 0~100 0 电量数据过期",
+            1
+          ],
+          [
+            "devices.imei",
+            "string",
+            "设备IMEI",
+            1
+          ],
+          [
+            "devices.location_share",
+            "boolean",
+            "位置共享开关",
+            1
+          ],
+          [
+            "devices.location_support",
+            "boolean",
+            "是否支持位置分享",
+            1
+          ],
+          [
+            "devices.nick",
+            "string",
+            "昵称",
+            1
+          ],
+          [
+            "devices.online",
+            "boolean",
+            "在线状态",
+            1
+          ],
+          [
+            "devices.product",
+            "string",
+            "产品名称",
+            1
+          ],
+          [
+            "devices.reminder_support",
+            "boolean",
+            "是否支持提醒功能",
+            1
+          ],
+          [
+            "devices.sdk_version",
+            "string",
+            "升级版本号",
+            1
+          ],
+          [
+            "devices.sim_card",
+            "object",
+            "流量卡",
+            1
+          ],
+          [
+            "devices.sim_card.expiry_date",
+            "string",
+            "日期时间",
+            1
+          ],
+          [
+            "devices.sim_card.iccid",
+            "string",
+            "流量卡ICCID",
+            1
+          ],
+          [
+            "devices.sim_card.recharge",
+            "boolean",
+            "是否需要充值",
+            1
+          ],
+          [
+            "devices.user_id",
+            "number",
+            "设备用户ID",
+            1
+          ],
+          [
+            "devices.user_num",
+            "string",
+            "微喇",
+            1
+          ],
+          [
+            "devices.version",
+            "string",
+            "升级版本号",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/manager-get-all-friend": {
+      "name": "获取管理员所有好友信息",
+      "responses": {
+        "成功": [
+          [
+            "friends",
+            "array",
+            "",
+            1
+          ],
+          [
+            "friends.avatar",
+            "string",
+            "用户",
+            1
+          ],
+          [
+            "friends.created_at",
+            "string",
+            "注册时间",
+            1
+          ],
+          [
+            "friends.nick",
+            "string",
+            "用户",
+            1
+          ],
+          [
+            "friends.remark",
+            "string",
+            "好友备注",
+            1
+          ],
+          [
+            "friends.user_id",
+            "number",
+            "用户ID",
+            1
+          ],
+          [
+            "friends.user_num",
+            "string",
+            "微喇",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/manager-get-all-group": {
+      "name": "获取管理员所有群组信息",
+      "responses": {
+        "成功": [
+          [
+            "groups",
+            "array",
+            "",
+            1
+          ],
+          [
+            "groups.avatar",
+            "string",
+            "群",
+            1
+          ],
+          [
+            "groups.group_id",
+            "number",
+            "群ID",
+            1
+          ],
+          [
+            "groups.is_admin",
+            "boolean",
+            "是否管理员",
+            1
+          ],
+          [
+            "groups.is_audit",
+            "boolean",
+            "是否需要审核",
+            1
+          ],
+          [
+            "groups.is_creator",
+            "boolean",
+            "是否群主",
+            1
+          ],
+          [
+            "groups.name",
+            "string",
+            "群名",
+            1
+          ],
+          [
+            "groups.num",
+            "string",
+            "群",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/reminder-add": {
+      "name": "添加提醒",
+      "request": {
+        "body": [
+          [
+            "again_interval",
+            "number",
+            "重复间隔时间",
+            1
+          ],
+          [
+            "again_times",
+            "number",
+            "重复次数",
+            1
+          ],
+          [
+            "duration",
+            "number",
+            "持续时长",
+            1
+          ],
+          [
+            "name",
+            "string",
+            "名称",
+            1
+          ],
+          [
+            "reminder",
+            "string",
+            "触发时间",
+            1
+          ],
+          [
+            "repeated",
+            "array",
+            "[]表示不重复1~7周一至周日 1~31表示日期",
+            1
+          ],
+          [
+            "repeated_type",
+            "number",
+            "0 单次 1 每天 2 每周 3 每月",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户Id",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040, //设备用户Id",
+          "    \"name\": \"3点吃药\",",
+          "    \"repeated_type\": 0,// 0 单次 1 每天 2 每周 3 每月",
+          "    \"repeated\": [], //[]表示不重复1~7周一至周日 1~31表示日期",
+          "    \"duration\": 60,",
+          "    \"again_interval\": 300,",
+          "    \"again_times\": 0,",
+          "    \"reminder\": \"16:00\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/reminder-change": {
+      "name": "修改提醒",
+      "request": {
+        "body": [
+          [
+            "again_interval",
+            "number",
+            "重复间隔时间",
+            1
+          ],
+          [
+            "again_times",
+            "number",
+            "重复次数",
+            1
+          ],
+          [
+            "duration",
+            "number",
+            "持续时长",
+            1
+          ],
+          [
+            "id",
+            "number",
+            "提醒Id",
+            1
+          ],
+          [
+            "name",
+            "string",
+            "名称",
+            1
+          ],
+          [
+            "reminder",
+            "string",
+            "触发时间",
+            1
+          ],
+          [
+            "repeated",
+            "array",
+            "[]表示不重复1~7周一至周日 1~31表示日期",
+            1
+          ],
+          [
+            "repeated_type",
+            "number",
+            "0 单次 1 每天 2 每周 3 每月",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户Id",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040, //设备用户Id",
+          "    \"reminder_id\": 6, //提醒Id",
+          "    \"name\": \"12点吃药\",",
+          "    \"repeated_type\": 1, // 0 单次 1 每天 2 每周 3 每月",
+          "    \"repeated\": [1,2,3,4,5,6,7], //[]表示不重复1~7周一至周日 1~31表示日期",
+          "    \"duration\": 60,",
+          "    \"again_interval\": 300,",
+          "    \"again_times\": 0,",
+          "    \"reminder\": \"12:28\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/reminder-delete": {
+      "name": "删除提醒",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040, //设备用户Id",
+          "    \"reminder_ids\": [5]",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/subuser/reminder-get": {
+      "name": "获取提醒信息",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040, //设备用户Id",
+          "    \"reminder_id\": 6 //提醒Id",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "reminder",
+            "object",
+            "触发时间",
+            1
+          ],
+          [
+            "reminder.again_interval",
+            "number",
+            "重复间隔时间",
+            1
+          ],
+          [
+            "reminder.again_times",
+            "number",
+            "重复次数",
+            1
+          ],
+          [
+            "reminder.duration",
+            "number",
+            "持续时长",
+            1
+          ],
+          [
+            "reminder.id",
+            "number",
+            "",
+            1
+          ],
+          [
+            "reminder.name",
+            "string",
+            "",
+            1
+          ],
+          [
+            "reminder.reminder",
+            "string",
+            "触发时间",
+            1
+          ],
+          [
+            "reminder.repeated",
+            "array",
+            "[]表示不重复1~7周一至周日 1~31表示日期",
+            1
+          ],
+          [
+            "reminder.user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/reminder-get-all": {
+      "name": "获取所有提醒",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040 //设备用户Id",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "reminders",
+            "array",
+            "",
+            1
+          ],
+          [
+            "reminders.again_interval",
+            "number",
+            "重复间隔时间",
+            1
+          ],
+          [
+            "reminders.again_times",
+            "number",
+            "重复次数",
+            1
+          ],
+          [
+            "reminders.duration",
+            "number",
+            "持续时长",
+            1
+          ],
+          [
+            "reminders.id",
+            "number",
+            "",
+            1
+          ],
+          [
+            "reminders.name",
+            "string",
+            "",
+            1
+          ],
+          [
+            "reminders.reminder",
+            "string",
+            "触发时间",
+            1
+          ],
+          [
+            "reminders.repeated",
+            "array",
+            "[]表示不重复1~7周一至周日 1~31表示日期",
+            1
+          ],
+          [
+            "reminders.user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/simcard-create-renew-order": {
+      "name": "流量卡创建续费订单",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"iccid\": \"8986112124008462514\",",
+          "    \"pay_method\": \"wechat\", // wechat 微信支付 apple_iap 苹果内购",
+          "\t\"pkg_name\": \"com.voistech.weila\"",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "amount",
+            "number",
+            "金额(分)",
+            1
+          ],
+          [
+            "currency",
+            "string",
+            "货币",
+            1
+          ],
+          [
+            "order_no",
+            "string",
+            "订单号",
+            1
+          ],
+          [
+            "product_desc",
+            "string",
+            "订单描述",
+            1
+          ],
+          [
+            "product_id",
+            "string",
+            "支付",
+            1
+          ],
+          [
+            "product_name",
+            "string",
+            "产品",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/simcard-get-all-need-renew": {
+      "name": "获取所有需要续费流量卡",
+      "responses": {
+        "成功": [
+          [
+            "renews",
+            "array",
+            "",
+            1
+          ],
+          [
+            "renews.expiry_date",
+            "string",
+            "日期时间",
+            1
+          ],
+          [
+            "renews.iccid",
+            "string",
+            "流量卡ICCID",
+            1
+          ],
+          [
+            "renews.imei",
+            "string",
+            "设备IMEI",
+            1
+          ],
+          [
+            "renews.product",
+            "string",
+            "设备型号",
+            1
+          ],
+          [
+            "renews.user_nick",
+            "string",
+            "设备昵称",
+            1
+          ],
+          [
+            "renews.user_num",
+            "string",
+            "设备微喇号",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/simcard-get-all-renew-order": {
+      "name": "获取所有流量卡续费记录",
+      "responses": {
+        "成功": [
+          [
+            "orders",
+            "array",
+            "",
+            1
+          ],
+          [
+            "orders.amount",
+            "number",
+            "金额(分)",
+            1
+          ],
+          [
+            "orders.charge_status",
+            "number",
+            "续费状态 0 未充值 1 已充值",
+            1
+          ],
+          [
+            "orders.created",
+            "string",
+            "创建时间",
+            1
+          ],
+          [
+            "orders.iccid",
+            "string",
+            "流量卡iccid",
+            1
+          ],
+          [
+            "orders.order_desc",
+            "string",
+            "订单描述",
+            1
+          ],
+          [
+            "orders.order_no",
+            "string",
+            "订单号",
+            1
+          ],
+          [
+            "orders.status",
+            "number",
+            "支付状态 0 未支付 1 已支付 2 已关闭 3 交易单过期 4 支付超时 5 订单异常",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/track-get": {
+      "name": "获取轨迹",
+      "request": {
+        "body": [
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254040,",
+          "    \"date\": \"2026-10-14\"",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "tracks",
+            "array",
+            "",
+            1
+          ],
+          [
+            "tracks.lat",
+            "number",
+            "纬度",
+            1
+          ],
+          [
+            "tracks.lng",
+            "number",
+            "经度",
+            1
+          ],
+          [
+            "tracks.radius",
+            "number",
+            "精度半径(米)",
+            1
+          ],
+          [
+            "tracks.ts",
+            "number",
+            "定位时间",
+            1
+          ],
+          [
+            "tracks.type",
+            "number",
+            "坐标类型 0 gcj02 1 wsg64",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/track-get-mode": {
+      "name": "获取轨迹上报模式",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "mode",
+            "number",
+            "轨迹模式 0 关闭 1 低频 2 中频 3 高频",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/subuser/track-set-mode": {
+      "name": "设置轨迹上报模式",
+      "request": {
+        "body": [
+          [
+            "mode",
+            "number",
+            "轨迹模式 0 关闭 1 低频 2 中频 3 高频",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "设备用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 1254036,",
+          "    \"mode\": 1",
+          "}"
+        ]
+      }
+    }
+  }
+}

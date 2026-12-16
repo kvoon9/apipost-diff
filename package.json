@@ -1,0 +1,40 @@
+{
+  "name": "apipost-diff",
+  "version": "0.1.0",
+  "description": "Pull ApiPost share docs into compact snapshots, diff the live shares against them, and query the documented API from the terminal.",
+  "keywords": ["apipost", "api", "diff", "snapshot", "cli"],
+  "author": "kvoon9",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kvoon9/apipost-diff.git"
+  },
+  "type": "module",
+  "bin": {
+    "apipost": "./dist/cli.mjs"
+  },
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "pnpm build && vitest run",
+    "check": "tsc -p tsconfig.json",
+    "bench": "node scripts/bench.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "fast-check": "^4.11.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0"
+  }
+}

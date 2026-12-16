@@ -1,0 +1,461 @@
+{
+  "source": "https://docs.apipost.net/docs/detail/6b422693a869000",
+  "issueId": "6b422693a869000",
+  "shared": {
+    "auth": [
+      "appid",
+      "et",
+      "sign",
+      "token"
+    ],
+    "envelope": [
+      "errcode",
+      "errmsg",
+      "data"
+    ]
+  },
+  "endpoints": {
+    "POST /v2/account/bluetooth/get-uuid-info": {
+      "name": "获取蓝牙设备uuid信息",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"uuid\": \"0140c6a1-a08f-4fe5-85bd-6b09b430def1\"",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "info",
+            "object",
+            "",
+            1
+          ],
+          [
+            "info.active_before",
+            "string",
+            "",
+            1
+          ],
+          [
+            "info.active_user",
+            "object",
+            "激活绑定用户",
+            1
+          ],
+          [
+            "info.active_user.avatar",
+            "string",
+            "头像URL",
+            1
+          ],
+          [
+            "info.active_user.expiry_date",
+            "string",
+            "过期时间",
+            1
+          ],
+          [
+            "info.active_user.nick",
+            "string",
+            "昵称",
+            1
+          ],
+          [
+            "info.active_user.number",
+            "string",
+            "微喇",
+            1
+          ],
+          [
+            "info.active_user.user_id",
+            "number",
+            "用户ID",
+            1
+          ],
+          [
+            "info.name",
+            "string",
+            "",
+            1
+          ],
+          [
+            "info.status",
+            "number",
+            "激活状态 0 未激活 1 已",
+            1
+          ],
+          [
+            "info.uuid",
+            "string",
+            "",
+            1
+          ],
+          [
+            "info.validity_period",
+            "string",
+            "有效期",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/account/get-smart-devices": {
+      "name": "获取所有智能设备"
+    },
+    "POST /v2/account/translate/change-friend": {
+      "name": "设置好友翻译",
+      "request": {
+        "body": [
+          [
+            "friend_id",
+            "number",
+            "好友ID",
+            1
+          ],
+          [
+            "skill",
+            "number",
+            "0 关闭 1 中英互译 2 精品中英翻译 3 精品多语言翻译",
+            1
+          ],
+          [
+            "source",
+            "string",
+            "英语",
+            1
+          ],
+          [
+            "state",
+            "number",
+            "0 关闭翻译 1 开启翻译",
+            1
+          ],
+          [
+            "target",
+            "string",
+            "中文",
+            1
+          ],
+          [
+            "user_id",
+            "number",
+            "用户ID",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 441,",
+          "    \"friend_id\": 97359,",
+          "    \"state\": 1, //0 关闭翻译 1 开启翻译",
+          "    \"skill\": 3,",
+          "    \"source\": \"zh-HK\",",
+          "    \"target\": \"vi-VN\"",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "friend",
+            "object",
+            "",
+            1
+          ],
+          [
+            "friend.avatar",
+            "string",
+            "",
+            1
+          ],
+          [
+            "friend.nick",
+            "string",
+            "",
+            1
+          ],
+          [
+            "friend.skill",
+            "number",
+            "3 标准翻译 4 语境翻译",
+            1
+          ],
+          [
+            "friend.source",
+            "string",
+            "",
+            1
+          ],
+          [
+            "friend.state",
+            "number",
+            "",
+            1
+          ],
+          [
+            "friend.target",
+            "string",
+            "",
+            1
+          ],
+          [
+            "friend.user_id",
+            "number",
+            "",
+            1
+          ],
+          [
+            "friend.user_num",
+            "string",
+            "",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/account/translate/change-group": {
+      "name": "关闭群组翻译",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 441,",
+          "    \"group_id\": 7364,",
+          "    \"skill\": 0",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/account/translate/change-group #2": {
+      "name": "设置群组翻译",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 441,",
+          "    \"group_id\": 7364,",
+          "    \"skill\": 2,",
+          "    \"source\": \"zh-CN\",",
+          "    \"target\": \"en-US\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/account/translate/change-group-member": {
+      "name": "设置群组成员翻译",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 441,",
+          "    \"group_id\": 7364,",
+          "    \"member_id\": 3,",
+          "    \"source\": \"zh-HK\",",
+          "    \"target\": \"en-US\"",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/account/translate/get-countries-lang": {
+      "name": "获取可翻译语言",
+      "request": {
+        "body": [
+          [
+            "skill",
+            "number",
+            "3 标准翻译 4 语境翻译",
+            1
+          ]
+        ],
+        "bodyExample": [
+          "{",
+          "    \"skill\": 4 // 3 标准翻译 4 语境翻译",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/account/translate/get-friend": {
+      "name": "获取好友翻译设置",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 441,",
+          "    \"friend_id\": 97359",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "friend",
+            "object",
+            "",
+            1
+          ],
+          [
+            "friend.avatar",
+            "string",
+            "头像URL",
+            1
+          ],
+          [
+            "friend.nick",
+            "string",
+            "",
+            1
+          ],
+          [
+            "friend.skill",
+            "number",
+            "3 标准翻译 4 语境翻译",
+            1
+          ],
+          [
+            "friend.source",
+            "string",
+            "",
+            1
+          ],
+          [
+            "friend.state",
+            "number",
+            "翻译开关 0 关闭 1 开启",
+            1
+          ],
+          [
+            "friend.target",
+            "string",
+            "",
+            1
+          ],
+          [
+            "friend.user_id",
+            "number",
+            "用户ID",
+            1
+          ],
+          [
+            "friend.user_num",
+            "string",
+            "",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/account/translate/get-friends": {
+      "name": "获取所有好友翻译设置",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 441",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "friends",
+            "array",
+            "",
+            1
+          ],
+          [
+            "friends.avatar",
+            "string",
+            "用户",
+            1
+          ],
+          [
+            "friends.nick",
+            "string",
+            "用户",
+            1
+          ],
+          [
+            "friends.skill",
+            "number",
+            "3 标准翻译 4 语境翻译",
+            1
+          ],
+          [
+            "friends.source",
+            "string",
+            "",
+            1
+          ],
+          [
+            "friends.state",
+            "number",
+            "翻译开关 0 关闭 1 开启",
+            1
+          ],
+          [
+            "friends.target",
+            "string",
+            "",
+            1
+          ],
+          [
+            "friends.user_id",
+            "number",
+            "用户ID",
+            1
+          ],
+          [
+            "friends.user_num",
+            "string",
+            "微喇",
+            1
+          ]
+        ]
+      }
+    },
+    "POST /v2/account/translate/get-group-members": {
+      "name": "获取群组成员翻译设置",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 441,",
+          "    \"group_id\": 7364",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/account/translate/get-groups": {
+      "name": "获取群组翻译设置",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 441",
+          "}"
+        ]
+      }
+    },
+    "POST /v2/account/translate/get-membership": {
+      "name": "获取用户翻译权益",
+      "request": {
+        "bodyExample": [
+          "{",
+          "    \"user_id\": 441",
+          "}"
+        ]
+      },
+      "responses": {
+        "成功": [
+          [
+            "membership",
+            "object",
+            "",
+            1
+          ],
+          [
+            "membership.skill",
+            "number",
+            "google翻译3 千问4",
+            1
+          ]
+        ]
+      }
+    }
+  }
+}
